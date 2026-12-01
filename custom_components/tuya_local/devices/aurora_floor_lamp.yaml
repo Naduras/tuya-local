@@ -1,0 +1,133 @@
+name: Aurora floor lamp (Aurora + Ambient + White)
+products:
+  - id: yivl1cgcemaj5czl
+entities:
+  - entity: light
+    name: Weiß
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+      - id: 22
+        type: integer
+        name: brightness
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        type: integer
+        name: color_temp
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+  - entity: light
+    name: Ambient
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+      - id: 24
+        type: hex
+        name: rgbhsv
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+      - id: 107
+        type: string
+        name: effect
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: Iceland Blue
+          - dps_val: "2"
+            value: Sea Of Clouds
+          - dps_val: "3"
+            value: Firefly Night
+          - dps_val: "4"
+            value: Grassland
+          - dps_val: "5"
+            value: Late Autumn
+          - dps_val: "6"
+            value: Party
+  - entity: number
+    name: Ambient Geschwindigkeit
+    icon: "mdi:speedometer"
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 1
+          max: 100
+  - entity: light
+    name: Aurora
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+      - id: 110
+        type: integer
+        name: brightness
+        optional: true
+        range:
+          min: 10
+          max: 1000
+      - id: 104
+        type: string
+        name: effect
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: Modus 1
+          - dps_val: "2"
+            value: Modus 2
+          - dps_val: "3"
+            value: Modus 3
+          - dps_val: "4"
+            value: Modus 4
+          - dps_val: "5"
+            value: Modus 5
+          - dps_val: "6"
+            value: Modus 6
+          - dps_val: "7"
+            value: Modus 7
+          - dps_val: "8"
+            value: Modus 8
+  - entity: switch
+    name: Hauptschalter
+    category: config
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+  - entity: number
+    name: Timer
+    icon: "mdi:timer"
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: value
+        unit: s
+        range:
+          min: 0
+          max: 86400
