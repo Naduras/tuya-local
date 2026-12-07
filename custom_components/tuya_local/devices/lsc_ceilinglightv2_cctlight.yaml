@@ -1,0 +1,51 @@
+name: CCT ceiling light
+products:
+  - id: bwyutsrcsnwf3p5o
+    manufacturer: LSC Smart Connect
+entities:
+  - entity: light
+    icon: mdi:ceiling-light
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+      - id: 21
+        type: string
+        name: work_mode
+        optional: true
+      - id: 63
+        type: boolean
+        name: white_switch
+        optional: true
+        hidden: true
+      - id: 54
+        type: boolean
+        name: colour_switch
+        optional: true
+        hidden: true
+      - id: 24
+        type: string
+        name: colour_data
+        optional: true
+        hidden: true
+      - id: 34
+        type: boolean
+        name: initial_state
+        optional: true
+        hidden: true
